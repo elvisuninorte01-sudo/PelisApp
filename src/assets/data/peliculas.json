@@ -1,0 +1,57 @@
+
+[
+  {
+    "id": 1,
+    "titulo": "Interestelar",
+    "descripcion": "Un grupo de exploradores viaja por el espacio en busca de un nuevo hogar para la humanidad.",
+    "imagen": "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+    "genero": "Ciencia ficción",
+    "anio": 2014,
+    "duracion": 169
+  },
+  {
+    "id": 2,
+    "titulo": "El origen",
+    "descripcion": "Un ladrón especializado en robar secretos de los sueños recibe una misión extraordinaria.",
+    "imagen": "https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
+    "genero": "Ciencia ficción",
+    "anio": 2010,
+    "duracion": 148
+  },
+  {
+    "id": 3,
+    "titulo": "Batman: El caballero de la noche",
+    "descripcion": "Batman se enfrenta al Joker, un criminal que amenaza con sumergir Gotham en el caos.",
+    "imagen": "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+    "genero": "Acción",
+    "anio": 2008,
+    "duracion": 152
+  },
+  {
+    "id": 4,
+    "titulo": "Titanic",
+    "descripcion": "Dos jóvenes de diferentes clases sociales se enamoran durante el viaje del famoso barco.",
+    "imagen": "https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+    "genero": "Romance",
+    "anio": 1997,
+    "duracion": 194
+  },
+  {
+    "id": 5,
+    "titulo": "Gladiador",
+    "descripcion": "Un general romano busca justicia después de ser traicionado por el emperador.",
+    "imagen": "https://image.tmdb.org/t/p/w500/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg",
+    "genero": "Acción",
+    "anio": 2000,
+    "duracion": 155
+  },
+  {
+    "id": 6,
+    "titulo": "Coco",
+    "descripcion": "Un niño apasionado por la música emprende un viaje por el mundo de los muertos.",
+    "imagen": "https://image.tmdb.org/t/p/w500/gGEsBPAijhVUFoiNpgZXqRVWJt2.jpg",
+    "genero": "Animación",
+    "anio": 2017,
+    "duracion": 105
+  }
+]

@@ -4,6 +4,7 @@
 
 export const environment = {
   production: false,
+  peliculasUrl: 'assets/data/peliculas.json' 
 };
 
 /*
