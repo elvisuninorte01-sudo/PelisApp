@@ -1,0 +1,7 @@
+{
+  "name": "PelisApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
