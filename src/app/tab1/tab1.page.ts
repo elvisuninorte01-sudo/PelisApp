@@ -11,6 +11,7 @@ import {
   IonCardTitle,
   IonCardSubtitle,
   IonCardContent,
+  IonChip,
   IonSpinner,
   IonText,
   IonGrid,
@@ -39,6 +40,7 @@ import type { Pelicula } from '../services/peliculas.service';
     IonCardTitle,
     IonCardSubtitle,
     IonCardContent,
+    IonChip,
     IonSpinner,
     IonText,
     IonGrid,
@@ -76,7 +78,7 @@ export class Tab1Page {
       },
       error: () => {
         this.error =
-          'No se pudieron cargar las peliculas. Intenta nuevamente.';
+          'No se pudieron cargar las películas. Intenta nuevamente.';
         this.cargando = false;
         this.cdr.markForCheck();
       },

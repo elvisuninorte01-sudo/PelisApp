@@ -9,7 +9,7 @@ export interface Pelicula {
   titulo: string;
   descripcion: string;
   imagen: string;
-  genero: string;
+  generos: string[];
   anio: number;
   duracion: number;
 }
@@ -25,4 +25,3 @@ export class PeliculasService {
     return this.http.get<Pelicula[]>(this.url);
   }
 }
-
