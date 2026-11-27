@@ -1,5 +1,4 @@
-
-import { Component, inject } from '@angular/core';
+import { Component, ChangeDetectorRef, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   IonHeader,
@@ -14,6 +13,11 @@ import {
   IonCardContent,
   IonSpinner,
   IonText,
+  IonGrid,
+  IonRow,
+  IonCol,
+  IonModal,
+  IonButton,
 } from '@ionic/angular';
 
 import { PeliculasService } from '../services/peliculas.service';
@@ -37,15 +41,24 @@ import type { Pelicula } from '../services/peliculas.service';
     IonCardContent,
     IonSpinner,
     IonText,
+    IonGrid,
+    IonRow,
+    IonCol,
+    IonModal,
+    IonButton,
   ],
 })
 export class Tab1Page {
   private peliculasService = inject(PeliculasService);
+  private cdr = inject(ChangeDetectorRef);
 
   peliculas: Pelicula[] = [];
   textoBusqueda = '';
   cargando = true;
   error = '';
+
+  peliculaSeleccionada: Pelicula | null = null;
+  modalAbierto = false;
 
   ngOnInit(): void {
     this.cargarPeliculas();
@@ -59,11 +72,13 @@ export class Tab1Page {
       next: (datos) => {
         this.peliculas = datos;
         this.cargando = false;
+        this.cdr.markForCheck();
       },
       error: () => {
         this.error =
           'No se pudieron cargar las peliculas. Intenta nuevamente.';
         this.cargando = false;
+        this.cdr.markForCheck();
       },
     });
   }
@@ -74,5 +89,15 @@ export class Tab1Page {
     return this.peliculas.filter((pelicula) =>
       pelicula.titulo.toLowerCase().includes(busqueda)
     );
+  }
+
+  abrirDetalle(pelicula: Pelicula): void {
+    this.peliculaSeleccionada = pelicula;
+    this.modalAbierto = true;
+  }
+
+  cerrarDetalle(): void {
+    this.modalAbierto = false;
+    this.peliculaSeleccionada = null;
   }
 }
