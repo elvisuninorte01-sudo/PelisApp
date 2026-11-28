@@ -1,0 +1,140 @@
+
+h2 {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.descripcion {
+  color: var(--ion-color-medium);
+  margin-bottom: 16px;
+}
+
+.contador {
+  color: var(--ion-color-medium);
+  font-size: 14px;
+  margin: 18px 4px 10px;
+}
+
+ion-card {
+  margin: 6px 0;
+  height: calc(100% - 12px);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.poster-contenedor {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: transparent;
+}
+
+.poster-contenedor img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+ion-card-header {
+  padding: 10px;
+}
+
+ion-card-title {
+  font-size: 15px;
+  font-weight: bold;
+}
+
+ion-card-subtitle {
+  margin-top: 5px;
+}
+
+ion-card-content {
+  padding: 10px;
+  font-size: 13px;
+  color: var(--ion-color-medium);
+}
+
+.generos-pelicula {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.generos-pelicula ion-chip {
+  margin: 2px;
+  font-size: 11px;
+  height: 25px;
+}
+
+.mensaje {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.mensaje-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.mensaje-vacio ion-icon {
+  font-size: 65px;
+  color: var(--ion-color-medium);
+}
+
+.mensaje-vacio h3 {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.mensaje-vacio p {
+  color: var(--ion-color-medium);
+  max-width: 300px;
+}
+
+.detalle-poster {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  padding: 0;
+  margin: 0 auto 16px;
+}
+
+.detalle-poster img {
+  display: block;
+  width: auto;
+  max-width: 70%;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.boton-favorito {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+
+  --padding-start: 0;
+  --padding-end: 0;
+  --border-radius: 0;
+  --background: transparent;
+  --background-hover: transparent;
+  --background-activated: transparent;
+
+  font-size: 25px;
+}

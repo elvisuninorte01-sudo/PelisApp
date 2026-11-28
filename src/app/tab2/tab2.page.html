@@ -55,11 +55,23 @@
         @for (pelicula of peliculasFiltradas; track pelicula.id) {
           <ion-col size="6" size-sm="4" size-lg="3">
             <ion-card button="true" (click)="abrirDetalle(pelicula)">
+
               <div class="poster-contenedor">
                 <img
                   [src]="pelicula.imagen"
                   [alt]="'Póster de ' + pelicula.titulo"
                 />
+
+                <ion-button
+                  class="boton-favorito"
+                  fill="clear"
+                  [color]="favoritosService.esFavorita(pelicula.id) ? 'success' : 'medium'"
+                  (click)="$event.stopPropagation(); alternarFavorito(pelicula)"
+                >
+                  <ion-icon
+                    [name]="favoritosService.esFavorita(pelicula.id) ? 'heart' : 'heart-outline'"
+                  ></ion-icon>
+                </ion-button>
               </div>
 
               <ion-card-header>
@@ -80,6 +92,7 @@
                 {{ pelicula.anio }}
                 <p class="ver-detalle">Ver detalles</p>
               </ion-card-content>
+
             </ion-card>
           </ion-col>
         }
@@ -102,6 +115,7 @@
         <ion-header>
           <ion-toolbar color="primary">
             <ion-title>Detalles de película</ion-title>
+
             <ion-button
               slot="end"
               fill="clear"
@@ -123,17 +137,17 @@
 
           <h2>{{ peliculaSeleccionada.titulo }}</h2>
 
+          <p class="detalle-genero">
+            {{ peliculaSeleccionada.anio }}
+          </p>
+
           <div class="generos-pelicula">
             @for (genero of peliculaSeleccionada.generos; track genero) {
-              <ion-chip color="primary" outline="true">
+              <ion-chip color="primary">
                 {{ genero }}
               </ion-chip>
             }
           </div>
-
-          <p class="detalle-genero">
-            {{ peliculaSeleccionada.anio }}
-          </p>
 
           <p>{{ peliculaSeleccionada.descripcion }}</p>
 
@@ -141,6 +155,24 @@
             <strong>Duración:</strong>
             {{ peliculaSeleccionada.duracion }} minutos
           </p>
+
+          <ion-button
+            fill="outline"
+            size="small"
+            [color]="favoritosService.esFavorita(peliculaSeleccionada.id) ? 'success' : 'medium'"
+            (click)="alternarFavorito(peliculaSeleccionada)"
+          >
+            <ion-icon
+              [name]="favoritosService.esFavorita(peliculaSeleccionada.id) ? 'heart' : 'heart-outline'"
+              slot="start"
+            ></ion-icon>
+
+            @if (favoritosService.esFavorita(peliculaSeleccionada.id)) {
+              <span>En favoritos</span>
+               } @else {
+              <span>Agregar a favoritos</span>
+             }
+          </ion-button>
         </ion-content>
       }
     </ng-template>

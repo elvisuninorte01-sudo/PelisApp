@@ -16,8 +16,10 @@ import {
   IonText,
   IonModal,
   IonButton,
+  IonIcon,
 } from '@ionic/angular';
 
+import { FavoritosService } from '../services/favoritos.service';
 import { PeliculasService } from '../services/peliculas.service';
 import type { Pelicula } from '../services/peliculas.service';
 
@@ -42,11 +44,14 @@ import type { Pelicula } from '../services/peliculas.service';
     IonText,
     IonModal,
     IonButton,
+    IonIcon,
   ],
 })
 export class Tab2Page {
   private peliculasService = inject(PeliculasService);
   private cdr = inject(ChangeDetectorRef);
+
+  favoritosService = inject(FavoritosService);
 
   peliculas: Pelicula[] = [];
   generoSeleccionado = 'Todos';
@@ -110,4 +115,9 @@ export class Tab2Page {
     this.modalAbierto = false;
     this.peliculaSeleccionada = null;
   }
+
+  alternarFavorito(pelicula: Pelicula): void {
+    this.favoritosService.alternarFavorito(pelicula.id);
+  }
 }
+

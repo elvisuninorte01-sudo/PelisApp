@@ -11,7 +11,6 @@ import {
   IonCardTitle,
   IonCardSubtitle,
   IonCardContent,
-  IonChip,
   IonSpinner,
   IonText,
   IonGrid,
@@ -19,8 +18,11 @@ import {
   IonCol,
   IonModal,
   IonButton,
+  IonChip,
+  IonIcon,
 } from '@ionic/angular';
 
+import { FavoritosService } from '../services/favoritos.service';
 import { PeliculasService } from '../services/peliculas.service';
 import type { Pelicula } from '../services/peliculas.service';
 
@@ -40,7 +42,6 @@ import type { Pelicula } from '../services/peliculas.service';
     IonCardTitle,
     IonCardSubtitle,
     IonCardContent,
-    IonChip,
     IonSpinner,
     IonText,
     IonGrid,
@@ -48,11 +49,15 @@ import type { Pelicula } from '../services/peliculas.service';
     IonCol,
     IonModal,
     IonButton,
+    IonChip,
+    IonIcon,
   ],
 })
 export class Tab1Page {
   private peliculasService = inject(PeliculasService);
   private cdr = inject(ChangeDetectorRef);
+
+  favoritosService = inject(FavoritosService);
 
   peliculas: Pelicula[] = [];
   textoBusqueda = '';
@@ -78,7 +83,7 @@ export class Tab1Page {
       },
       error: () => {
         this.error =
-          'No se pudieron cargar las películas. Intenta nuevamente.';
+          'No se pudieron cargar las peliculas. Intenta nuevamente.';
         this.cargando = false;
         this.cdr.markForCheck();
       },
@@ -101,5 +106,9 @@ export class Tab1Page {
   cerrarDetalle(): void {
     this.modalAbierto = false;
     this.peliculaSeleccionada = null;
+  }
+
+  alternarFavorito(pelicula: Pelicula): void {
+    this.favoritosService.alternarFavorito(pelicula.id);
   }
 }

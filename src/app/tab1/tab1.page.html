@@ -39,6 +39,17 @@
                   [src]="pelicula.imagen"
                   [alt]="'Póster de ' + pelicula.titulo"
                 />
+
+                <ion-button
+                  class="boton-favorito"
+                  fill="clear"
+                  [color]="favoritosService.esFavorita(pelicula.id) ? 'success' : 'medium'"
+                  (click)="$event.stopPropagation(); alternarFavorito(pelicula)"
+                >
+                  <ion-icon
+                    [name]="favoritosService.esFavorita(pelicula.id) ? 'heart' : 'heart-outline'"
+                  ></ion-icon>
+                </ion-button>
               </div>
 
               <ion-card-header>
@@ -46,6 +57,12 @@
                   {{ pelicula.titulo }}
                 </ion-card-title>
 
+                <ion-card-subtitle>
+                  {{ pelicula.anio }}
+                </ion-card-subtitle>
+              </ion-card-header>
+
+              <ion-card-content>
                 <div class="generos-pelicula">
                   @for (genero of pelicula.generos; track genero) {
                     <ion-chip color="primary" outline="true">
@@ -54,13 +71,7 @@
                   }
                 </div>
 
-                <ion-card-subtitle>
-                  {{ pelicula.anio }}
-                </ion-card-subtitle>
-              </ion-card-header>
-
-              <ion-card-content>
-                {{ pelicula.duracion }} minutos
+                <p>{{ pelicula.duracion }} minutos</p>
                 <p class="ver-detalle">Tocá para ver detalles</p>
               </ion-card-content>
 
@@ -86,6 +97,7 @@
         <ion-header>
           <ion-toolbar color="primary">
             <ion-title>Detalles de película</ion-title>
+
             <ion-button
               slot="end"
               fill="clear"
@@ -107,17 +119,17 @@
 
           <h2>{{ peliculaSeleccionada.titulo }}</h2>
 
+          <p class="detalle-genero">
+            {{ peliculaSeleccionada.anio }}
+          </p>
+
           <div class="generos-pelicula">
             @for (genero of peliculaSeleccionada.generos; track genero) {
-              <ion-chip color="primary" outline="true">
+              <ion-chip color="primary">
                 {{ genero }}
               </ion-chip>
             }
           </div>
-
-          <p class="detalle-genero">
-            {{ peliculaSeleccionada.anio }}
-          </p>
 
           <p>{{ peliculaSeleccionada.descripcion }}</p>
 
@@ -125,6 +137,24 @@
             <strong>Duración:</strong>
             {{ peliculaSeleccionada.duracion }} minutos
           </p>
+
+          <ion-button
+            fill="outline"
+            size="small"
+            [color]="favoritosService.esFavorita(peliculaSeleccionada.id) ? 'success' : 'medium'"
+            (click)="alternarFavorito(peliculaSeleccionada)"
+          >
+            <ion-icon
+              [name]="favoritosService.esFavorita(peliculaSeleccionada.id) ? 'heart' : 'heart-outline'"
+              slot="start"
+            ></ion-icon>
+
+            @if (favoritosService.esFavorita(peliculaSeleccionada.id)) {
+              <span>En favoritos</span>
+             } @else {
+              <span>Agregar a favoritos</span>
+            }
+          </ion-button>
         </ion-content>
       }
     </ng-template>
