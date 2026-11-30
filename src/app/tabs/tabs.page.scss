@@ -1,1 +1,34 @@
+.barra-pestanas {
+  --background: #ffffff;
+  --border: 1px solid #e8e8e8;
+  --color: #858585;
+  --color-selected: #20a464;
 
+  padding-top: 6px;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  height: auto;
+  min-height: 62px;
+}
+
+.barra-pestanas ion-tab-button {
+  --color: #858585;
+  --color-selected: #20a464;
+  --ripple-color: rgba(32, 164, 100, 0.12);
+
+  font-size: 12px;
+  font-weight: 500;
+  min-height: 56px;
+}
+
+.barra-pestanas ion-icon {
+  font-size: 23px;
+  margin-bottom: 3px;
+}
+
+.barra-pestanas ion-tab-button.tab-selected {
+  font-weight: 700;
+}
+
+.barra-pestanas ion-tab-button.tab-selected ion-icon {
+  font-size: 25px;
+}

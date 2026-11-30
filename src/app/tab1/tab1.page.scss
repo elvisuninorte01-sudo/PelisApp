@@ -109,3 +109,41 @@ ion-card-content {
 
   font-size: 25px;
 }
+
+.barra-superior {
+  --background: linear-gradient(
+    120deg,
+    var(--ion-color-primary),
+    var(--ion-color-primary-shade)
+  );
+  --color: #ffffff;
+  --min-height: 76px;
+  --border-color: transparent;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.barra-superior ion-title {
+  text-align: left;
+  padding-inline: 20px;
+}
+
+.encabezado-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.encabezado-titulo {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+}
+
+.encabezado-subtitulo {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
