@@ -42,8 +42,6 @@ Los favoritos se administran mediante `FavoritosService` y se almacenan en el al
 ```text
 PelisApp/
 ├── android/                    # Proyecto nativo de Android
-├── apk/                        # APK instalable de la aplicación
-│   └── PelisApp.apk
 ├── assets/                      # Recursos para generar los íconos
 │   └── icon.png
 ├── src/
@@ -142,7 +140,7 @@ Este archivo permite instalar y probar la aplicación en un dispositivo Android 
 ## Documentación y pruebas
 
 - `IA.md`: documentación sobre el uso de herramientas de inteligencia artificial durante el desarrollo.
-- `Documentacion -PelisApp.pdf`: evidencias del funcionamiento de la aplicación mediante capturas de pantalla de sus diferentes secciones.
+- `Documentacion -PelisApp.pdf`: evidencias del funcionamiento de la aplicación mediante capturas de pantalla de sus diferentes secciones, subido en el drive correcpondiente.
 
 ## Autor
 
